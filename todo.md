@@ -1,3 +1,20 @@
+# Export Articles to Obsidian (completed)
+
+**Goal**: Export all articles from MongoDB to `articles.json` in the Obsidian vault's `00 Inbox`.
+
+- [x] Create `backend/export_articles.py`
+- [x] Export every article with all fields
+- [x] Write to `/Users/kpj/Downloads/Arthrokinetix/Arthrokinetix/00 Inbox/articles.json`, refusing to overwrite an existing file
+- [x] Run it with `backend/venv`, then confirm the count (9) and list the titles
+
+### Review
+- **Change from plan**: `MONGODB_URI` in `backend/.env` points to a local database with only 4 test articles. The script instead reads the live site's public API (`api.arthrokinetix.com`), so it needs no database password.
+- The first run wrote the 4 test articles to the vault; that file was deleted and replaced with the live export.
+- Result: 9 articles, unique IDs, all with text.
+- Image files are not downloaded.
+
+---
+
 # Comprehensive Metadata Collection & SVG Generation Implementation
 
 **Project**: Arthrokinetix Phase 2C Foundation (Advanced Analytics Dashboard)  
