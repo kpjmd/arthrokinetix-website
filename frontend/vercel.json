@@ -1,27 +1,213 @@
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/gallery/38fda8c3-fd1b-40e4-a011-1dc534f5ef3f",
+      "destination": "/legacy/AKX-2025-0730-C6CC",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/91d2adb0-e4ab-4104-9d39-10fef46ce0af",
+      "destination": "/legacy/AKX-2025-0801-EAEC",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/ea181daa-43f7-4818-927f-4224dab1d44c",
+      "destination": "/legacy/AKX-2025-0803-9700",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/c2563c7e-8c01-4b3c-b681-fb61ca31333c",
+      "destination": "/legacy/AKX-2025-0804-9D52",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/e573fa94-6260-4905-a586-a892a2a2d3dd",
+      "destination": "/legacy/AKX-2025-0806-52E3",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/c7df8086-f408-4c75-b82d-d8b17c73a4b0",
+      "destination": "/legacy/AKX-2025-0817-B64A",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/e90e63ea-d1ac-4a7c-a4b5-089f442951a0",
+      "destination": "/legacy/AKX-2025-0915-227E",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/92c1d79a-f941-4fd7-881a-e98e9406c6b3",
+      "destination": "/legacy/AKX-2025-0915-ABC6",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/72294ef6-a834-455a-976f-393ff6e44de4",
+      "destination": "/legacy/AKX-2025-0916-904C",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/12bfc556-b00d-4062-bc8a-1e25e4ad1292",
+      "destination": "/legacy/AKX-2025-0730-C6CC",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/12bfc556-b00d-4062-bc8a-1e25e4ad1292",
+      "destination": "/legacy/AKX-2025-0730-C6CC",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/9e33474c-ada8-44b8-a5ba-8dad8b5f7c32",
+      "destination": "/legacy/AKX-2025-0801-EAEC",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/9e33474c-ada8-44b8-a5ba-8dad8b5f7c32",
+      "destination": "/legacy/AKX-2025-0801-EAEC",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/6ac15806-6613-410d-89e0-5d6482060111",
+      "destination": "/legacy/AKX-2025-0803-9700",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/6ac15806-6613-410d-89e0-5d6482060111",
+      "destination": "/legacy/AKX-2025-0803-9700",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/1b07aa78-db7f-4819-9666-fa7e2bacbcc0",
+      "destination": "/legacy/AKX-2025-0804-9D52",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/1b07aa78-db7f-4819-9666-fa7e2bacbcc0",
+      "destination": "/legacy/AKX-2025-0804-9D52",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/564d78af-299a-499c-8fbc-407346b7d36c",
+      "destination": "/legacy/AKX-2025-0806-52E3",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/564d78af-299a-499c-8fbc-407346b7d36c",
+      "destination": "/legacy/AKX-2025-0806-52E3",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/56bf42bb-9c99-4d10-89ff-68cef397008d",
+      "destination": "/legacy/AKX-2025-0817-B64A",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/56bf42bb-9c99-4d10-89ff-68cef397008d",
+      "destination": "/legacy/AKX-2025-0817-B64A",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/15c5852d-716e-42d0-afbc-f645a46025a6",
+      "destination": "/legacy/AKX-2025-0915-227E",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/15c5852d-716e-42d0-afbc-f645a46025a6",
+      "destination": "/legacy/AKX-2025-0915-227E",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/dfa7933b-bbbb-4216-abf0-3eae9fa1526e",
+      "destination": "/legacy/AKX-2025-0915-ABC6",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/dfa7933b-bbbb-4216-abf0-3eae9fa1526e",
+      "destination": "/legacy/AKX-2025-0915-ABC6",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/61c42337-f628-4d72-b2ae-446437785e3b",
+      "destination": "/legacy/AKX-2025-0916-904C",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/61c42337-f628-4d72-b2ae-446437785e3b",
+      "destination": "/legacy/AKX-2025-0916-904C",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/:path*",
+      "destination": "/legacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles",
+      "destination": "/legacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/:path*",
+      "destination": "/legacy",
+      "statusCode": 301
+    },
+    {
+      "source": "/research",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/research/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/research-enhanced",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/profile",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/admin",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms",
+      "destination": "/privacy",
+      "statusCode": 301
+    }
   ],
   "headers": [
     {
-      "source": "/static/(.*)",
+      "source": "/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
-    },
-    {
-      "source": "/:path*.(js|css|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot|webp)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
-    },
-    {
-      "source": "/index.html",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     }
-  ],
-  "cleanUrls": false,
-  "trailingSlash": false
+  ]
 }

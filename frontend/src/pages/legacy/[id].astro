@@ -1,0 +1,38 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { NEWSLETTER_URL, formatDate, inlineSvg, subspecialtyName } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const pieces = await getCollection("legacy");
+  return pieces.map((p) => ({ params: { id: p.data.id }, props: { piece: p.data } }));
+}
+
+const { piece } = Astro.props;
+const svg = inlineSvg(`legacy/${piece.files.svg}`, `${piece.title}, a v2.0 algorithmic artwork`);
+---
+
+<Base title={piece.id} description={`${piece.title}: a 2025 artwork by the Arthrokinetix v2.0 algorithm.`}>
+  <p class="eyebrow">Series 0 · <a href="/legacy">The algorithmic era</a></p>
+  <h1>{piece.title}</h1>
+  <div class="piece-layout">
+    <div class="art" set:html={svg} />
+    <div>
+      <dl class="facts">
+        <dt>ID</dt>
+        <dd>{piece.id}</dd>
+        <dt>Date</dt>
+        <dd>{formatDate(piece.date)}</dd>
+        <dt>Subspecialty</dt>
+        <dd>{subspecialtyName(piece.subspecialty)} <span class="muted">(as the v2.0 algorithm recorded it)</span></dd>
+        <dt>Made by</dt>
+        <dd>Arthrokinetix algorithm v2.0</dd>
+      </dl>
+      <p class="muted">
+        The site drew this piece live, with random variations on every visit. This is one capture of
+        the live page, December 2026. The article it came from is not republished.
+      </p>
+      <p><a href={NEWSLETTER_URL}>Read the newsletter →</a></p>
+    </div>
+  </div>
+</Base>

@@ -22,13 +22,21 @@
 - Private archive: `~/Archive/arthrokinetix-db-2026-12/` (dump) and `~/Archive/arthrokinetix-site-2026-12/` (screenshots, page HTML, browser SVGs, comparison sheet).
 
 ### Phase 5: gallery site (on `gallery-v3`)
-- [ ] Astro static project in `frontend/` (the Vercel Root Directory)
-- [ ] `scripts/sync-from-vault.mjs`: approved + `public: true` + `issue_url` only, whitelisted fields
-- [ ] Content collections with a zod schema
-- [ ] Pages: `/`, `/pieces/[id]`, `/legacy`, `/genesis`, `/about`, `/privacy`
-- [ ] `vercel.json` 301 redirects from the old routes (`/gallery/:id`, `/articles/:id`, `/research/*`, `/admin`, `/profile`)
-- [ ] Tests: a draft or non-public piece can't appear; malformed JSON fails the build
-- [ ] Vercel preview deploy for KPJ to review
+- [x] Astro 7 static project in `frontend/` (the Vercel Root Directory); old React app removed from this branch (kept in `v2-final`)
+- [x] `scripts/sync-from-vault.mjs`: approved + `public: true` + issue URL only, whitelisted fields; rebuilds its folders each run; refuses malformed JSON and unsafe SVG
+- [x] Content collections with strict zod schemas (`public: true` and `status: approved` required)
+- [x] Pages: `/`, `/pieces/[id]`, `/legacy`, `/legacy/[id]`, `/genesis`, `/about`, `/privacy`, 404
+- [x] `frontend/vercel.json`: 37 × 301 redirects from old routes, CSP with `script-src 'none'`; stale root `vercel.json` removed
+- [x] Tests (`npm test`, 7 passing): gating, whitelist, removal, malformed JSON, unsafe SVG, build failures
+- [x] Vercel preview deploy (from a staged gallery-only folder; production untouched)
+- [x] KPJ reviewed the preview: About uses "founded by"; Genesis blobs match Etherscan; Series 0 subspecialties stay as recorded
+- [x] Piece 0001 published to the gallery (retro piece: shown on the site, not in the Substack post; art appears on Substack from Issue 002)
+
+### Phase 5 review
+- Root `package.json` adds `npm run sync` / `build` / `test` shortcuts, as the vault CLAUDE.md expects.
+- Node is pinned to 24.x in `frontend/package.json` (Astro 7 needs ≥ 22.23.4).
+- Test fixtures are synthetic; no private piece fields are in the repo.
+- Marks link to PubMed and say "Ref N in the issue": the reference text itself lives in the issue, which the gallery never reads.
 
 ---
 

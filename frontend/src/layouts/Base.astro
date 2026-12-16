@@ -1,0 +1,64 @@
+---
+import "../styles/global.css";
+import { NEWSLETTER_URL } from "../lib/site";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string; // path under public/, used for og:image
+}
+
+const { title, description, image } = Astro.props;
+const fullTitle = title === "Arthrokinetix" ? title : `${title} · Arthrokinetix`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = image ? new URL(image, Astro.site) : undefined;
+const path = Astro.url.pathname;
+const nav = [
+  { href: "/", label: "Gallery" },
+  { href: "/legacy", label: "Series 0" },
+  { href: "/genesis", label: "Genesis" },
+  { href: "/about", label: "About" },
+];
+const current = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:site_name" content="Arthrokinetix" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="wordmark" href="/">Arthrokinetix</a>
+        <nav aria-label="Main">
+          {nav.map((item) => (
+            <a href={item.href} aria-current={current(item.href) ? "page" : undefined}>{item.label}</a>
+          ))}
+          <a class="nav-newsletter" href={NEWSLETTER_URL}>Newsletter</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <p>Arthrokinetix is an Enovyr publication. © 2026 Enovyr LLC.</p>
+        <p><a href={NEWSLETTER_URL}>Newsletter</a> · <a href="/privacy">Privacy</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

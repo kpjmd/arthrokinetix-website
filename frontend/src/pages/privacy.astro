@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import { NEWSLETTER_URL } from "../lib/site";
+---
+
+<Base title="Privacy" description="Privacy on arthrokinetix.com: no accounts, no cookies, no tracking.">
+  <div class="prose">
+    <p class="eyebrow">Privacy</p>
+    <h1>Privacy</h1>
+    <p>This site is a static gallery. It has no accounts, no forms, no cookies, no analytics and no tracking scripts.</p>
+    <p>
+      It is hosted by Vercel, which, like any web host, processes basic request data such as IP addresses to
+      serve and protect the site. See <a href="https://vercel.com/legal/privacy-policy">Vercel's privacy policy</a>.
+    </p>
+    <p>
+      The newsletter is published on Substack at <a href={NEWSLETTER_URL}>read.arthrokinetix.com</a>. If you
+      subscribe there, Substack's privacy policy applies.
+    </p>
+    <p>
+      The earlier version of this site, which had sign-in and feedback features, has been retired.
+    </p>
+    <p class="muted">Arthrokinetix is an Enovyr publication. Last updated December 2026.</p>
+  </div>
+</Base>

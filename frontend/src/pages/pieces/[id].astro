@@ -1,0 +1,63 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { formatDate, inlineSvg, subspecialtyName } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const pieces = await getCollection("pieces");
+  return pieces.map((p) => ({ params: { id: p.data.id }, props: { piece: p.data } }));
+}
+
+const { piece } = Astro.props;
+const svg = inlineSvg(`pieces/${piece.files.svg}`, piece.alt);
+---
+
+<Base title={piece.title} description={piece.caption} image={`/pieces/${piece.files.png}`}>
+  <p class="eyebrow">Series I · {piece.id}</p>
+  <h1>{piece.title}</h1>
+  <div class="piece-layout">
+    <figure style="margin:0">
+      <div class="art" set:html={svg} />
+      <figcaption class="muted" style="font-size:0.85rem;margin-top:0.5rem">
+        Hover over a mark to see the number it stands for.
+      </figcaption>
+    </figure>
+    <div>
+      <p class="caption">{piece.caption}</p>
+      <dl class="facts">
+        <dt>Issue</dt>
+        <dd><a href={piece.issue.url}>{piece.issue.number}: {piece.issue.title}</a></dd>
+        <dt>Subspecialty</dt>
+        <dd>{subspecialtyName(piece.subspecialty)}</dd>
+        <dt>Date</dt>
+        <dd>{formatDate(piece.date)}</dd>
+        <dt>Visual lexicon</dt>
+        <dd>{piece.lexiconVersion}</dd>
+      </dl>
+      <h2>How it's built</h2>
+      <p>{piece.compositionNote}</p>
+    </div>
+  </div>
+
+  {piece.marks.length > 0 && (
+    <section>
+      <h2>Marks and sources</h2>
+      <p class="muted prose">Every marked number appears in the issue and was checked against its cited study.</p>
+      <table class="marks">
+        <thead><tr><th scope="col">Mark</th><th scope="col">Number</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          {piece.marks.map((m) => (
+            <tr>
+              <td>{m.label}</td>
+              <td>{m.value}</td>
+              <td>
+                Ref {m.citation} in the issue
+                {m.pmid && <> · <a href={`https://pubmed.ncbi.nlm.nih.gov/${m.pmid}/`}>PubMed {m.pmid}</a></>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  )}
+</Base>

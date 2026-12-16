@@ -1,0 +1,60 @@
+---
+// Shows only what can be checked on Ethereum mainnet or Arweave. The provenance
+// JSON's own claims (hashes, timestamps, subspecialty) are not reproduced.
+import { getEntry } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { inlineSvg } from "../lib/site";
+
+const g = (await getEntry("genesis", "genesis"))!.data;
+const svg = inlineSvg(`genesis/${g.svg.file}`, "Genesis: a dark vertical trunk with short green branches and blue-green roots on a pale field");
+const etherscan = "https://etherscan.io";
+const utc = (iso: string) => iso.replace("T", " ").replace("Z", " UTC");
+const n = (x: number) => x.toLocaleString("en-US");
+---
+
+<Base title="Genesis" description="ARTHROKINETIX-001: Genesis, the first Arthrokinetix artwork, stored entirely on Ethereum.">
+  <p class="eyebrow">{g.label}</p>
+  <h1>{g.id}: {g.title}</h1>
+  <div class="piece-layout">
+    <div class="art" set:html={svg} />
+    <div>
+      <p class="caption">
+        The first Arthrokinetix piece, made by the v2.0 algorithm. The image itself is stored on-chain,
+        inside the token.
+      </p>
+      <dl class="facts">
+        <dt>Minted</dt>
+        <dd>May 30, 2025 (US time) · {utc(g.mintTransaction.timestamp)}</dd>
+        <dt>Contract</dt>
+        <dd><a class="mono" href={`${etherscan}/address/${g.contract}`}>{g.contract}</a><br /><span class="muted">{g.contractName}</span></dd>
+        <dt>Token</dt>
+        <dd><a href={`${etherscan}/nft/${g.contract}/${g.tokenId}`}>#{g.tokenId}</a></dd>
+        <dt>Transaction</dt>
+        <dd><a class="mono" href={`${etherscan}/tx/${g.mintTransaction.hash}`}>{g.mintTransaction.hash}</a><br /><span class="muted">Block {n(g.mintTransaction.block)}</span></dd>
+        <dt>Certificate</dt>
+        <dd>
+          Token #{g.provenanceCertificate.tokenId},
+          <a class="mono" href={`${etherscan}/tx/${g.provenanceCertificate.transaction.hash}`}>{g.provenanceCertificate.transaction.hash}</a><br />
+          <span class="muted">Block {n(g.provenanceCertificate.transaction.block)}, {utc(g.provenanceCertificate.transaction.timestamp)}</span>
+        </dd>
+        <dt>Backup</dt>
+        <dd><a href={`https://arweave.net/${g.arweave.svg}`}>Arweave copy of the SVG</a> <span class="muted">(same image; differs only in whitespace)</span></dd>
+      </dl>
+    </div>
+  </div>
+
+  <section class="prose">
+    <h2>Check it yourself</h2>
+    <p>
+      <a href={`/genesis/${g.svg.file}`}>This SVG file</a> is byte-for-byte the image stored in token #{g.tokenId}:
+      call <code>tokenURI({g.tokenId})</code> on the contract, decode the base64 metadata, then decode its
+      <code>image</code> field. Its SHA-256 is <span class="mono">{g.svg.sha256}</span> ({n(g.svg.bytes)} bytes).
+    </p>
+    <p class="muted">
+      The token's descriptive attributes were stored without quotes around their keys, so they aren't valid JSON
+      and some marketplaces don't show them. The image is unaffected.
+    </p>
+
+    <p class="muted">There is no wallet connection and nothing for sale on this site.</p>
+  </section>
+</Base>

@@ -1,0 +1,74 @@
+{
+  "id": "AKX-2026-0101-0001",
+  "draft": "999-a",
+  "title": "Test Piece",
+  "series": "I",
+  "status": "approved",
+  "generated": "2026-01-01",
+  "approved_at": "2026-01-01",
+  "issue": {
+    "number": "999",
+    "title": "Test Issue",
+    "note": "20 Issues/999 - Test.md",
+    "url": ""
+  },
+  "public": false,
+  "memoryApplied": true,
+  "subspecialty": "shoulder-elbow",
+  "emotionalProfile": {
+    "healing": 0.5,
+    "hope": 0.4,
+    "confidence": 0.3,
+    "uncertainty": 0.2,
+    "tension": 0.1,
+    "breakthrough": 0.0
+  },
+  "dominantEmotion": "healing",
+  "lexiconVersion": "v1.1",
+  "helpersVersion": "1.1",
+  "retro": false,
+  "improvisationShare": 0.0,
+  "pendingMarks": [
+    {
+      "label": "PRIVATE",
+      "citation": 1,
+      "checkRow": 1,
+      "reason": "PRIVATE"
+    }
+  ],
+  "sourcesUsed": [
+    "lead"
+  ],
+  "marks": [
+    {
+      "label": "Test mark",
+      "value": "42%",
+      "shape": "circle",
+      "citation": 1,
+      "pmid": "12345678",
+      "checkRow": 3
+    }
+  ],
+  "caption": "A test caption.",
+  "alt": "A test image.",
+  "compositionNote": "A test composition note.",
+  "draftReflection": "PRIVATE",
+  "candidateLexiconChanges": [
+    "PRIVATE"
+  ],
+  "composition": {
+    "blocks": [
+      {
+        "type": "canvas",
+        "source": "PRIVATE"
+      }
+    ]
+  },
+  "review": "PRIVATE",
+  "placement": "PRIVATE",
+  "files": {
+    "svg": "",
+    "png": "",
+    "cover": ""
+  }
+}
