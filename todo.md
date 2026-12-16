@@ -1,3 +1,37 @@
+# Static gallery: legacy archive and Astro site (build plan Phases 4–5)
+
+**Goal**: Turn arthrokinetix.com from the React/FastAPI/MongoDB app into a static Astro gallery on Vercel. `read.arthrokinetix.com` (Substack) is not touched. Plan: `Arthrokinetix/80 Reference/Art/build_plan.md`.
+
+**Rules**: Archive before deleting. Production is read only (dump and screenshots, no API calls that write). Nobody from `newsletter_subscribers` is imported anywhere. Draft and non-public pieces never appear. The Genesis page shows only what can be checked on-chain. No shutdowns (Phase 6) without KPJ's yes, and not until about two weeks after launch. KPJ reviews a Vercel preview before the domain moves.
+
+### Phase 4: legacy archive
+- [x] Tag `main` as `v2-final` (pushed) and create branch `gallery-v3`
+- [x] Verify Genesis on Ethereum mainnet (contract `0xf013…889B`, token #2 artwork, token #3 certificate)
+- [x] Screenshot `/gallery` and the 9 `/gallery/:id` pages; save each browser-rendered SVG (in `~/Archive/arthrokinetix-site-2026-12/`)
+- [x] `mongodump` production into `~/Archive/arthrokinetix-db-2026-12/`; restored locally, all 7 collection counts match (162 documents)
+- [x] Report on `newsletter_subscribers`: 1 record, KPJ's own address; nobody to invite
+- [x] `backend/export_legacy_art.py`: reads the local restore and the browser captures, refuses production and overwrites; wrote 9 × (`.svg`, `.backend.svg`, `.json`) to `40 Art/_legacy/`
+- [x] Compare backend SVGs with browser SVGs. KPJ chose the browser capture as canonical, with the backend SVG kept as `.backend.svg`
+- [x] Add Genesis to `_legacy/` (the SVG exactly as decoded from token #2's `tokenURI`)
+
+### Phase 4 review
+- Production was never written to: the dump was read-only, and the export reads a local restore (the old `download-svg` endpoint would have written to production).
+- The live site's renderer used `Math.random`, so the browser SVGs are one capture (2026-12-16) of an image that changed on every visit.
+- The v2.0 subspecialty labels are kept as recorded, including mislabels (hip arthroscopy, carpal tunnel and biologics are tagged shoulder-elbow).
+- `newsletter_subscribers` holds only KPJ's own address.
+- Private archive: `~/Archive/arthrokinetix-db-2026-12/` (dump) and `~/Archive/arthrokinetix-site-2026-12/` (screenshots, page HTML, browser SVGs, comparison sheet).
+
+### Phase 5: gallery site (on `gallery-v3`)
+- [ ] Astro static project in `frontend/` (the Vercel Root Directory)
+- [ ] `scripts/sync-from-vault.mjs`: approved + `public: true` + `issue_url` only, whitelisted fields
+- [ ] Content collections with a zod schema
+- [ ] Pages: `/`, `/pieces/[id]`, `/legacy`, `/genesis`, `/about`, `/privacy`
+- [ ] `vercel.json` 301 redirects from the old routes (`/gallery/:id`, `/articles/:id`, `/research/*`, `/admin`, `/profile`)
+- [ ] Tests: a draft or non-public piece can't appear; malformed JSON fails the build
+- [ ] Vercel preview deploy for KPJ to review
+
+---
+
 # Export Articles to Obsidian (completed)
 
 **Goal**: Export all articles from MongoDB to `articles.json` in the Obsidian vault's `00 Inbox`.
