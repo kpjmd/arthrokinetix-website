@@ -1,0 +1,32 @@
+{
+  "id": "ARTHROKINETIX-001",
+  "series": "0",
+  "title": "Genesis",
+  "label": "Genesis · 2025 · v2.0 algorithm · minted on Ethereum",
+  "chain": "ethereum-mainnet",
+  "contract": "0xf013798363D119b508Af65e967e9B395f461889B",
+  "contractName": "Arthrokinetix Genesis Collection V3",
+  "tokenId": 2,
+  "mintTransaction": {
+    "hash": "0x5f06a55065d63f6b72bcfe7b6b006beb9115a4e9f3ee857abb0e2cf453146410",
+    "block": 22599972,
+    "timestamp": "2025-05-31T03:17:11Z"
+  },
+  "provenanceCertificate": {
+    "tokenId": 3,
+    "transaction": {
+      "hash": "0x81305a4d805acb27ebe280ade6dd436220182461a70aef5d5bbe808e8944c56b",
+      "block": 22600036,
+      "timestamp": "2025-05-31T03:29:59Z"
+    }
+  },
+  "arweave": {
+    "svg": "v3xEFOVPZRdGjaNIG1xwfUJMETIoW7OKvRVdTui_6rk",
+    "provenance": "80MvO3sqCOBbN7wveLea8kNbBdJ1tKoSiFVvwIf6Yyk"
+  },
+  "svg": {
+    "file": "genesis.svg",
+    "bytes": 6425,
+    "sha256": "66ed08f53e1f38c703e0d35bc6bd5a2ebb72b4db2622426a1c99be06dc0d5abb"
+  }
+}

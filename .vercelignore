@@ -1,0 +1,9 @@
+# Upload only the gallery site. Everything else (backend, .env files, venvs,
+# old docs) stays local.
+/*
+!/frontend
+!/package.json
+/frontend/node_modules
+/frontend/dist
+/frontend/.astro
+/frontend/tests

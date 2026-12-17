@@ -1,0 +1,94 @@
+{
+  "id": "AKX-2026-1215-0001",
+  "title": "The Pinch That Wasn't",
+  "series": "I",
+  "status": "approved",
+  "public": true,
+  "date": "2026-12-15",
+  "issue": {
+    "number": "001",
+    "title": "Shoulder “Impingement”: What the Label Leaves Out",
+    "url": "https://read.arthrokinetix.com/p/shoulder-impingement-what-the-label"
+  },
+  "subspecialty": "shoulder-elbow",
+  "emotionalProfile": {
+    "healing": 0.58,
+    "hope": 0.46,
+    "confidence": 0.64,
+    "uncertainty": 0.56,
+    "tension": 0.18,
+    "breakthrough": 0.08
+  },
+  "dominantEmotion": "confidence",
+  "lexiconVersion": "v1.1",
+  "caption": "Two paths leave the same twisted trunk, one straight and one winding, and arrive at the same canopy.",
+  "alt": "Abstract tree on a pale grid. Teal roots fan out from a single base, with the node at the far left small and the node at the far right large. A grey trunk of two twisted strands, with small ticks along it, rises beneath a dashed arc that touches nothing. At the top it splits into a straight grey branch and a winding teal branch marked with ringed dots, and both meet at one ringed point inside a soft blue-green canopy. A small four-pointed red mark sits apart in the lower right.",
+  "compositionNote": "Roots: the pooled MRI evidence (30 studies, 6,112 shoulders), with the end nodes growing from 9.7% to 62% as age increases left to right. Trunk: the shared 'impingement' label, two twisted strands for the shoulder's rotational motion; five ticks mark the exam sequence (history, active vs passive motion, strength, neck, then selected tests). Dashed arc: the acromial pinch the label assumes; the trials tested it, so it never touches the trunk. Fork: decompression (straight) vs rehabilitation (winding), meeting at FIMPACT's 'no added benefit', ringed for 10 years. Rings mark time: injection at 8 weeks (its halo fades), GRASP at 12 months, and a reassessment ring at 12 weeks where the rehab path enters the canopy. Canopy: a working diagnosis and a plan that responds. Red flags: four rays, set apart.",
+  "marks": [
+    {
+      "label": "Prevalence, age ≤20",
+      "value": "9.7%",
+      "citation": 3,
+      "pmid": "25441568"
+    },
+    {
+      "label": "Prevalence, age ≥80",
+      "value": "62%",
+      "citation": 3,
+      "pmid": "25441568"
+    },
+    {
+      "label": "Evidence base",
+      "value": "30 studies; 6,112 shoulders",
+      "citation": 3,
+      "pmid": "25441568"
+    },
+    {
+      "label": "GRASP injection, long term",
+      "value": "12 months",
+      "citation": 7,
+      "pmid": "34265255"
+    },
+    {
+      "label": "GRASP injection, short term",
+      "value": "8 weeks",
+      "citation": 7,
+      "pmid": "34265255"
+    },
+    {
+      "label": "GRASP exercise comparison",
+      "value": "≤6 vs 1 session",
+      "citation": 7,
+      "pmid": "34265255"
+    },
+    {
+      "label": "GRASP horizon",
+      "value": "12 months",
+      "citation": 7,
+      "pmid": "34265255"
+    },
+    {
+      "label": "Reassessment point",
+      "value": "12 weeks",
+      "citation": 2,
+      "pmid": "40165544"
+    },
+    {
+      "label": "FIMPACT result",
+      "value": "no added benefit",
+      "citation": 5,
+      "pmid": "41330610"
+    },
+    {
+      "label": "FIMPACT horizon",
+      "value": "10 years",
+      "citation": 5,
+      "pmid": "41330610"
+    }
+  ],
+  "files": {
+    "svg": "AKX-2026-1215-0001.svg",
+    "png": "AKX-2026-1215-0001.png",
+    "cover": "AKX-2026-1215-0001-cover.png"
+  }
+}

@@ -1,0 +1,52 @@
+---
+import Base from "../layouts/Base.astro";
+import { NEWSLETTER_URL } from "../lib/site";
+---
+
+<Base title="About" description="How an Arthrokinetix piece is made: verified numbers from each newsletter issue, drawn as a growing tree.">
+  <div class="prose">
+    <p class="eyebrow">About</p>
+    <h1>How a piece is made</h1>
+    <p>
+      Arthrokinetix is a free newsletter, <a href={NEWSLETTER_URL}>orthopedics for the rest of medicine</a>.
+      Some issues come with an abstract artwork built from the issue's own evidence. Not every issue gets one:
+      only those with a real story to draw.
+    </p>
+
+    <h2>Verified numbers only</h2>
+    <p>
+      Every mark in a piece stands for something in the issue: a statistic, a risk, a decision point, an outcome.
+      A number is only drawn if it appears in the issue and has been checked against the study it cites.
+      On each piece's page, hover over a mark to see its number, and follow the PubMed link to the source.
+    </p>
+
+    <h2>A growing tree</h2>
+    <p>
+      Each piece grows from roots (the foundational evidence) through a trunk (the common ground of the story)
+      toward a canopy or a point where paths meet. The shape traces back to Andry's tree, a young tree splinted
+      to a straight stake, the emblem of orthopedics since 1741. The colors come from a reading of the issue's
+      emotional character: hope, tension, confidence, uncertainty, breakthrough and healing.
+    </p>
+
+    <h2>Two speeds</h2>
+    <p>
+      A new piece can come with each issue. The visual language it's drawn in changes much more slowly: it's
+      written down as a versioned lexicon, and each new version is adopted deliberately. Every piece records the
+      lexicon version it was made with.
+    </p>
+
+    <h2>Two volumes</h2>
+    <p>
+      <strong>Series I</strong> is the newsletter series, numbered from 0001. <strong><a href="/legacy">Series 0</a></strong> is
+      the closed 2025 volume made by an earlier algorithm, including <a href="/genesis">Genesis</a>, the
+      first piece, stored on Ethereum. New pieces are not minted.
+    </p>
+
+    <h2>Who makes it</h2>
+    <p>
+      Arthrokinetix was founded by Keith P. Johnson, MD, a board-certified orthopedic surgeon. AI assists with
+      production; every issue is physician-reviewed. Arthrokinetix is an Enovyr publication.
+    </p>
+    <p class="muted">Educational content only; not medical advice and no physician–patient relationship.</p>
+  </div>
+</Base>

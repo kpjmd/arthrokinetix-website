@@ -1,0 +1,38 @@
+{
+  "id": "ARTHROKINETIX-001",
+  "series": "0",
+  "title": "Genesis",
+  "label": "Test label",
+  "chain": "ethereum-mainnet",
+  "contract": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "contractName": "Test",
+  "tokenId": 2,
+  "ownerAtExport": "PRIVATE",
+  "mintTransaction": {
+    "hash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "block": 1,
+    "timestamp": "2025-05-31T03:17:11Z",
+    "from": "0x0000000000000000000000000000000000000000"
+  },
+  "provenanceCertificate": {
+    "tokenId": 3,
+    "transaction": {
+      "hash": "0x2222222222222222222222222222222222222222222222222222222222222222",
+      "block": 1,
+      "timestamp": "2025-05-31T03:17:11Z",
+      "from": "0x0000000000000000000000000000000000000000"
+    }
+  },
+  "arweave": {
+    "svg": "test",
+    "provenance": "test"
+  },
+  "svg": {
+    "file": "ARTHROKINETIX-001-GENESIS.svg",
+    "bytes": 357,
+    "sha256": "5eba57b2d65f041f7cf91183c79ccf267674793375b7ecb0a7276d487488884e"
+  },
+  "notes": [
+    "PRIVATE"
+  ]
+}

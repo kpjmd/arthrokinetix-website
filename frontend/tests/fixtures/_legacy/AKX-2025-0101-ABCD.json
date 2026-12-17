@@ -1,0 +1,20 @@
+{
+  "id": "AKX-2025-0101-ABCD",
+  "series": "0",
+  "title": "Algorithmic Synthesis #AKX-2025-0101-ABCD",
+  "date": "2025-01-01",
+  "artworkId": "PRIVATE",
+  "article": {
+    "id": "x",
+    "title": "PRIVATE",
+    "publishedDate": ""
+  },
+  "subspecialty": "spine",
+  "subspecialtyRaw": "spine",
+  "algorithmVersion": "2.0",
+  "emotionalSignature": {
+    "dominantEmotion": "PRIVATE"
+  },
+  "svg": {},
+  "backendSvg": {}
+}

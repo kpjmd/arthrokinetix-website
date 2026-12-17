@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "description": "Repo-root shortcuts. The gallery site lives in frontend/ (the Vercel root directory).",
+  "scripts": {
+    "sync": "npm --prefix frontend run sync",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix frontend test"
+  }
+}

@@ -1,0 +1,78 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { NEWSLETTER_URL, formatDate, subspecialtyName } from "../lib/site";
+
+const pieces = (await getCollection("pieces")).map((p) => p.data).sort((a, b) => b.id.localeCompare(a.id));
+const [latest, ...earlier] = pieces;
+const genesis = (await getEntry("genesis", "genesis"))!.data;
+---
+
+<Base
+  title="Arthrokinetix"
+  description="Abstract artworks made from the evidence in each issue of the Arthrokinetix newsletter. Every mark traces back to a verified number."
+  image={latest ? `/pieces/${latest.files.png}` : undefined}
+>
+  <p class="eyebrow">Series I</p>
+  {latest ? (
+    <section class="feature">
+      <a class="art" href={`/pieces/${latest.id}`}>
+        <img src={`/pieces/${latest.files.png}`} alt={latest.alt} width="1600" height="1600" />
+      </a>
+      <div>
+        <h1><a href={`/pieces/${latest.id}`}>{latest.title}</a></h1>
+        <p class="caption">{latest.caption}</p>
+        <p class="muted">
+          From Issue {latest.issue.number}, <a href={latest.issue.url}>{latest.issue.title}</a> ·
+          {subspecialtyName(latest.subspecialty)} · {formatDate(latest.date)}
+        </p>
+        <p><a class="cta" href={`/pieces/${latest.id}`}>See the piece and its sources</a></p>
+      </div>
+    </section>
+  ) : (
+    <section class="notice">
+      <h1>Art from the evidence</h1>
+      <p>
+        Each Arthrokinetix issue can come with an abstract piece built from its verified numbers.
+        Series I pieces appear here after their issue has been sent.
+      </p>
+    </section>
+  )}
+
+  {earlier.length > 0 && (
+    <section>
+      <h2>Earlier pieces</h2>
+      <div class="grid">
+        {earlier.map((p) => (
+          <a class="card" href={`/pieces/${p.id}`}>
+            <div class="art"><img src={`/pieces/${p.files.png}`} alt={p.alt} loading="lazy" width="1600" height="1600" /></div>
+            <p class="card-title">{p.title}</p>
+            <p class="card-meta">Issue {p.issue.number} · {formatDate(p.date)}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section>
+    <h2>Series 0: the algorithmic era (2025)</h2>
+    <div class="genesis-tile">
+      <a class="art" href="/genesis"><img src={`/genesis/${genesis.svg.file}`} alt="Genesis, the first Arthrokinetix artwork" loading="lazy" /></a>
+      <div>
+        <p class="eyebrow">{genesis.label}</p>
+        <h3><a href="/genesis">{genesis.id}: {genesis.title}</a></h3>
+        <p class="muted">The first piece, stored entirely on-chain.</p>
+      </div>
+    </div>
+    <p style="margin-top:1.25rem"><a href="/legacy">The nine 2025 pieces made by the v2.0 algorithm →</a></p>
+  </section>
+
+  <section>
+    <h2>The newsletter</h2>
+    <p class="prose">
+      Arthrokinetix is a free newsletter: orthopedics for the rest of medicine.
+      Each piece here starts with an issue.
+    </p>
+    <p><a class="cta" href={NEWSLETTER_URL}>Read Arthrokinetix</a></p>
+  </section>
+</Base>
