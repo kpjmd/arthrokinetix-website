@@ -1,4 +1,4 @@
-# Static gallery: legacy archive and Astro site (build plan Phases 4–5)
+# Static gallery: legacy archive and Astro site (build plan Phases 4–6)
 
 **Goal**: Turn arthrokinetix.com from the React/FastAPI/MongoDB app into a static Astro gallery on Vercel. `read.arthrokinetix.com` (Substack) is not touched. Plan: `Arthrokinetix/80 Reference/Art/build_plan.md`.
 
@@ -37,6 +37,21 @@
 - Node is pinned to 24.x in `frontend/package.json` (Astro 7 needs ≥ 22.23.4).
 - Test fixtures are synthetic; no private piece fields are in the repo.
 - Marks link to PubMed and say "Ref N in the issue": the reference text itself lives in the issue, which the gallery never reads.
+
+### Go-live review (2026-12-16)
+- KPJ's preview review: About now says "founded by" (other contributors are planned); the Genesis blobs match Etherscan; Series 0 subspecialties stay as v2.0 recorded them.
+- Piece 0001 published to the gallery as a retro piece. It is not in the Issue 001 Substack post; art appears on Substack from Issue 002.
+- Spacing fixes: Astro drops the line break after an element that ends a line, so four words ran together (Series 0, About, two on Genesis). Fixed, and every built page was scanned for the same problem.
+- `gallery-v3` merged into `main` (`62425cc`); Vercel production deploy is Ready on www.arthrokinetix.com.
+- Live checks: all pages 200, unknown paths 404, old routes 301 to their new pages, apex forwards to www, CSP and security headers present, read.arthrokinetix.com untouched.
+- Old 1.4 GB `node_modules` deleted from the session scratchpad.
+
+### Phase 6: retire the old stack (before 2026-12-31, each with KPJ's yes)
+- [ ] Check Vercel logs for old URLs still getting traffic
+- [ ] Railway (`api.arthrokinetix.com`) and its DNS record
+- [ ] MongoDB Atlas (full dump already in `~/Archive/arthrokinetix-db-2026-12/`)
+- [ ] Clerk
+- [ ] Cloudinary, deleting the images (KPJ wants none kept)
 
 ---
 
