@@ -47,11 +47,17 @@
 - Old 1.4 GB `node_modules` deleted from the session scratchpad.
 
 ### Phase 6: retire the old stack (before 2026-12-31, each with KPJ's yes)
-- [ ] Check Vercel logs for old URLs still getting traffic
-- [ ] Railway (`api.arthrokinetix.com`) and its DNS record
+- [x] Check Vercel logs for old URLs still getting traffic (2026-12-29: old routes get only a trickle and all redirect; `/resources/...` rehab links from an earlier site return 404)
+- [x] Fresh dump in `~/Archive/arthrokinetix-db-2026-12/dump-2026-12-29/`, identical to live. A scanner hit the open `/api/admin/svg-batch-generate` on 2026-12-23, which stored SVGs for ABC6, 227E and 904C; nothing else changed since the first dump
+- [ ] Remove the old app's leftover variables from the Vercel project
+- [x] Railway API taken offline (2026-12-30, KPJ's yes); project kept until Cloudinary was emptied
+- [x] Railway project deleted (2026-12-30, KPJ's yes); Railway removes it for good on 2027-01-01
+- [ ] KPJ removes the `api` DNS record in Cloudflare
+- [ ] KPJ revokes the old Anthropic and Alchemy keys if nothing else uses them
 - [ ] MongoDB Atlas (full dump already in `~/Archive/arthrokinetix-db-2026-12/`)
 - [ ] Clerk
-- [ ] Cloudinary, deleting the images (KPJ wants none kept)
+- [x] Cloudinary: all 95 files deleted, no copies kept (2026-12-30, KPJ's yes): 40 article images, 1 logo, 54 stock samples
+- [ ] KPJ closes the Cloudinary account
 
 ---
 
