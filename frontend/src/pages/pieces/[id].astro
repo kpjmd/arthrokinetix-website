@@ -48,8 +48,7 @@ const svg = inlineSvg(`pieces/${piece.files.svg}`, piece.alt);
         <tbody>
           {piece.marks.map((m) => (
             <tr>
-              <td>{m.label}</td>
-              <td>{m.value}</td>
+              {m.label === m.value ? <td colspan="2">{m.label}</td> : <><td>{m.label}</td><td>{m.value}</td></>}
               <td>
                 Ref {m.citation} in the issue
                 {m.pmid && <> · <a href={`https://pubmed.ncbi.nlm.nih.gov/${m.pmid}/`}>PubMed {m.pmid}</a></>}

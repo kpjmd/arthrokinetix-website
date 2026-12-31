@@ -1,0 +1,124 @@
+{
+  "id": "AKX-2026-1226-0002",
+  "title": "Both Can Be True",
+  "series": "I",
+  "status": "approved",
+  "public": true,
+  "date": "2026-12-26",
+  "issue": {
+    "number": "002",
+    "title": "The Hot, Swollen Joint: What Cannot Wait?",
+    "url": "https://read.arthrokinetix.com/p/the-hot-swollen-joint-what-cannot"
+  },
+  "subspecialty": "sports-medicine",
+  "emotionalProfile": {
+    "healing": 0.2,
+    "hope": 0.1,
+    "confidence": 0.5,
+    "uncertainty": 0.7,
+    "tension": 0.8,
+    "breakthrough": 0.3
+  },
+  "dominantEmotion": "tension",
+  "lexiconVersion": "v1.1",
+  "caption": "One swollen joint, two diagnoses that can share it, and the needle that asks the question.",
+  "alt": "Abstract tree on a pale grid. Green roots rise into a dark trunk that swells into a glowing red knee joint, entered from the right by a blue needle carrying colored diamonds. A small dashed arc stands near the needle without touching it. Above the joint the trunk forks into an amber crown of twenty crystals, one of them red, and a red crown of one hundred dots, fifty-seven red and the rest grey. A thin grey stem rises between the crowns and fades out.",
+  "compositionNote": "The article's one real duality is gout and infection in the same joint, so the tree forks, and unlike the Issue 001 piece the branches do not converge. The trunk swells at the knee because every reading passes through that joint. The needle enters from outside, carrying the count ranges, and the dashed arc beside it is the 50,000 cutoff that the evidence did not support as an absolute line. The stem between the crowns fades because the lead ends before the diagnosis is known.",
+  "marks": [
+    {
+      "label": "Below 25,000: infection less likely",
+      "value": "Below 25,000: infection less likely",
+      "citation": 5,
+      "pmid": "21843213"
+    },
+    {
+      "label": "25,000 to 50,000: likelihood ratio 1.06",
+      "value": "25,000 to 50,000: likelihood ratio 1.06",
+      "citation": 5,
+      "pmid": "21843213"
+    },
+    {
+      "label": "50,000 to 100,000: odds of infection increase moderately",
+      "value": "50,000 to 100,000: odds of infection increase moderately",
+      "citation": 5,
+      "pmid": "21843213"
+    },
+    {
+      "label": "Above 100,000: particularly strong evidence favoring infection",
+      "value": "Above 100,000: particularly strong evidence favoring infection",
+      "citation": 1,
+      "pmid": "17405973"
+    },
+    {
+      "label": "Above 50,000 as the threshold: sensitivity 56%, specificity 90%",
+      "value": "Above 50,000 as the threshold: sensitivity 56%, specificity 90%",
+      "citation": 5,
+      "pmid": "21843213"
+    },
+    {
+      "label": "Median count 29,000 in immunosuppressed patients with culture-confirmed septic arthritis",
+      "value": "Median count 29,000 in immunosuppressed patients with culture-confirmed septic arthritis",
+      "citation": 6,
+      "pmid": "32440635"
+    },
+    {
+      "label": "58 of 442 crystal-positive joints had positive bacterial cultures",
+      "value": "58 of 442 crystal-positive joints had positive bacterial cultures",
+      "citation": 9,
+      "pmid": "38919362"
+    },
+    {
+      "label": "3 of 163 crystal-positive aspirates were also infected",
+      "value": "3 of 163 crystal-positive aspirates were also infected",
+      "citation": 8,
+      "pmid": ""
+    },
+    {
+      "label": "Treatment failure 27% with surgery within 24 hours of admission",
+      "value": "Treatment failure 27% with surgery within 24 hours of admission",
+      "citation": 11,
+      "pmid": "41234298"
+    },
+    {
+      "label": "1 year: treatment failure follow-up",
+      "value": "1 year: treatment failure follow-up",
+      "citation": 11,
+      "pmid": "41234298"
+    },
+    {
+      "label": "Treatment failure 46% with surgery 3 or more days after admission",
+      "value": "Treatment failure 46% with surgery 3 or more days after admission",
+      "citation": 11,
+      "pmid": "41234298"
+    },
+    {
+      "label": "1 year: treatment failure follow-up",
+      "value": "1 year: treatment failure follow-up",
+      "citation": 11,
+      "pmid": "41234298"
+    },
+    {
+      "label": "Shaking chills in 19%",
+      "value": "Shaking chills in 19%",
+      "citation": 1,
+      "pmid": "17405973"
+    },
+    {
+      "label": "Crystal crown",
+      "value": "5%",
+      "citation": 7,
+      "pmid": "22133623"
+    },
+    {
+      "label": "Infection crown",
+      "value": "57%",
+      "citation": 1,
+      "pmid": "17405973"
+    }
+  ],
+  "files": {
+    "svg": "AKX-2026-1226-0002.svg",
+    "png": "AKX-2026-1226-0002.png",
+    "cover": "AKX-2026-1226-0002-cover.png"
+  }
+}

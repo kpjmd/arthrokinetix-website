@@ -23,7 +23,7 @@ const genesis = (await getEntry("genesis", "genesis"))!.data;
         <h1><a href={`/pieces/${latest.id}`}>{latest.title}</a></h1>
         <p class="caption">{latest.caption}</p>
         <p class="muted">
-          From Issue {latest.issue.number}, <a href={latest.issue.url}>{latest.issue.title}</a> ·
+          From Issue {latest.issue.number}, <a href={latest.issue.url}>{latest.issue.title}</a> ·{" "}
           {subspecialtyName(latest.subspecialty)} · {formatDate(latest.date)}
         </p>
         <p><a class="cta" href={`/pieces/${latest.id}`}>See the piece and its sources</a></p>
