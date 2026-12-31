@@ -85,7 +85,8 @@ function pickPiece(p) {
     public: p.public,
     date: p.approved_at || p.generated,
     issue: { number: p.issue?.number, title: p.issue?.title, url: issueUrl(p) },
-    subspecialty: p.subspecialty,
+    // subspecialty drives the art's style; the label, if set, is what the site shows
+    subspecialty: p.subspecialtyLabel || p.subspecialty,
     emotionalProfile: p.emotionalProfile,
     dominantEmotion: p.dominantEmotion,
     lexiconVersion: p.lexiconVersion,
