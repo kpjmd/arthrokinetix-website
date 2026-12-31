@@ -49,7 +49,7 @@
 ### Phase 6: retire the old stack (before 2026-12-31, each with KPJ's yes)
 - [x] Check Vercel logs for old URLs still getting traffic (2026-12-29: old routes get only a trickle and all redirect; `/resources/...` rehab links from an earlier site return 404)
 - [x] Fresh dump in `~/Archive/arthrokinetix-db-2026-12/dump-2026-12-29/`, identical to live. A scanner hit the open `/api/admin/svg-batch-generate` on 2026-12-23, which stored SVGs for ABC6, 227E and 904C; nothing else changed since the first dump
-- [ ] Remove the old app's leftover variables from the Vercel project
+- [x] Vercel: all 10 leftover variables removed (2026-12-30, KPJ's yes); a preview build without them is Ready
 - [x] Railway API taken offline (2026-12-30, KPJ's yes); project kept until Cloudinary was emptied
 - [x] Railway project deleted (2026-12-30, KPJ's yes); Railway removes it for good on 2027-01-01
 - [ ] KPJ removes the `api` DNS record in Cloudflare
