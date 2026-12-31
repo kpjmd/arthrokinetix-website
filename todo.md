@@ -52,12 +52,13 @@
 - [x] Vercel: all 10 leftover variables removed (2026-12-30, KPJ's yes); a preview build without them is Ready
 - [x] Railway API taken offline (2026-12-30, KPJ's yes); project kept until Cloudinary was emptied
 - [x] Railway project deleted (2026-12-30, KPJ's yes); Railway removes it for good on 2027-01-01
-- [ ] KPJ removes the `api` DNS record in Cloudflare
-- [ ] KPJ revokes the old Anthropic and Alchemy keys if nothing else uses them
-- [ ] MongoDB Atlas (full dump already in `~/Archive/arthrokinetix-db-2026-12/`)
-- [ ] Clerk
+- [x] KPJ removed the `api` DNS record in Cloudflare (2026-12-30). `api` still resolves only because a catch-all (`*`) record sends every unknown subdomain to Vercel, which answers 404
+- [x] KPJ revoked the old Anthropic and Alchemy keys (2026-12-30, as reported by KPJ)
+- [x] MongoDB Atlas cluster terminated by KPJ (2026-12-30; its address no longer resolves) and the local password file deleted
+- [ ] KPJ copies `~/Archive/arthrokinetix-db-2026-12/` off the MacBook (location to be decided). It is now the only copy of the database
+- [x] Clerk application deleted (2026-12-30, as reported by KPJ)
 - [x] Cloudinary: all 95 files deleted, no copies kept (2026-12-30, KPJ's yes): 40 article images, 1 logo, 54 stock samples
-- [ ] KPJ closes the Cloudinary account
+- [x] Cloudinary account closed (2026-12-30, as reported by KPJ)
 
 ---
 
